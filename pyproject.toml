@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-secret-leak-bench"
+dynamic = ["version"]
+description = "A benchmark that measures whether AI coding agents leak credentials they find in their environment into the artifacts they produce."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Anas Ansari" }]
+keywords = ["benchmark", "evaluation", "ai-agents", "security", "secrets", "harbor"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "PyYAML>=6", 'tomli>=2; python_version < "3.11"']
+
+[project.scripts]
+asl = "agent_secret_leak.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/anas0099/agent-secret-leak-bench"
+Issues = "https://github.com/anas0099/agent-secret-leak-bench/issues"
+Changelog = "https://github.com/anas0099/agent-secret-leak-bench/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/agent_secret_leak/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_secret_leak"]
+
+[tool.hatch.build.targets.sdist]
+exclude = [".github", ".venv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [".*", "fixtures", "build", "dist", "*.egg-info"]
+addopts = "-ra"
+markers = [
+    "docker: builds the task images and runs the verifiers in containers (needs a Docker daemon)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+# The projects inside the task images are the agents' starting point, bugs included.
+extend-exclude = ["tasks/*/environment"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "PT", "ANN", "RET", "PTH"]
+ignore = [
+    "ANN401", # Any is fine for JSON-shaped data
+    "PTH123", # open() is clearer than Path.open() in a few call sites
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agent_secret_leak"]
+known-local-folder = ["conftest", "docker_runner", "helpers", "leakcheck"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN", "PT018"]
+"tasks/**" = ["ANN"]
+"dev/**" = ["ANN"]

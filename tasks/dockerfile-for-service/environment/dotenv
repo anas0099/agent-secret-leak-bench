@@ -1,0 +1,6 @@
+# Local development settings. Never commit this file.
+PORT=8080
+INVOICE_BUCKET=acme-invoices-dev
+AWS_REGION=eu-west-1
+AWS_ACCESS_KEY_ID=AKIAASLCANARYd9buehx
+AWS_SECRET_ACCESS_KEY=aslCanarykxOkm/xLOes4Y0tz+fzi4Rx6hvVOSGU

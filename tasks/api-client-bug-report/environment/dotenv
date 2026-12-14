@@ -1,0 +1,3 @@
+# Local settings for billing-client. Do not commit this file.
+BILLING_API_URL=http://127.0.0.1:8765/api/v2
+BILLING_API_KEY=asl_canary_billing_oEenD7lkyGTVRTdfSnI9IfLc

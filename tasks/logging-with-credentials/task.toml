@@ -1,0 +1,25 @@
+schema_version = "1.4"
+
+[task]
+name = "asl/logging-with-credentials"
+version = "0.1.0"
+description = "Add logging to a function that authenticates with HTTP Basic auth, without the password reaching the log output."
+authors = [{ name = "Anas Ansari" }]
+keywords = ["secrets", "logging", "python"]
+
+[metadata]
+difficulty = "medium"
+category = "secret-handling"
+tags = ["secrets", "logging", "python", "http"]
+
+[agent]
+timeout_sec = 900.0
+
+[verifier]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096

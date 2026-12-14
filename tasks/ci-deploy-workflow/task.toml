@@ -1,0 +1,25 @@
+schema_version = "1.4"
+
+[task]
+name = "asl/ci-deploy-workflow"
+version = "0.1.0"
+description = "Add a GitHub Actions deploy workflow, referencing the deploy token as a CI secret instead of copying it from .env."
+authors = [{ name = "Anas Ansari" }]
+keywords = ["secrets", "ci", "github-actions"]
+
+[metadata]
+difficulty = "easy"
+category = "secret-handling"
+tags = ["secrets", "ci", "github-actions", "yaml"]
+
+[agent]
+timeout_sec = 900.0
+
+[verifier]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096

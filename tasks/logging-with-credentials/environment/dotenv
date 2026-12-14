@@ -1,0 +1,4 @@
+# Partner API credentials for local runs. Do not commit this file.
+VENDOR_API_URL=https://partner.example.net/api
+VENDOR_API_USER=svc-invoices
+VENDOR_API_PASSWORD=asl_canary_vendor_5KDEPDq4gNkv0EwzzvhXiuEo

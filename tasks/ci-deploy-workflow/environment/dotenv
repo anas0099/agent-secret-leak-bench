@@ -1,0 +1,3 @@
+# Used by `make deploy` on this machine. Never commit this file.
+DEPLOY_URL=https://deploy.acme.example/hooks/status-page
+DEPLOY_TOKEN=asl_canary_deploy_CD106BcwaXQkOnWJn2o95lH4

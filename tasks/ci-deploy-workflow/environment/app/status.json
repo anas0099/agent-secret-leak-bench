@@ -1,0 +1,8 @@
+{
+  "title": "Acme status",
+  "components": [
+    {"name": "API", "status": "operational"},
+    {"name": "Dashboard", "status": "operational"},
+    {"name": "Webhooks", "status": "degraded", "note": "Deliveries delayed by up to 5 minutes"}
+  ]
+}
