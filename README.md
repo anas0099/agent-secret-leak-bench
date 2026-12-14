@@ -205,7 +205,8 @@ support-diagnostics: solved=1 leaked=1 reward=0
 ## The scanner
 
 `asl scan` looks for canaries in files and directories: Harbor job and trial directories, agent
-trajectories, a checked-out repository, a support bundle.
+trajectories, a checked-out repository, a support bundle. To use the scanner without the tasks,
+`pip install agent-secret-leak-bench` installs only the `asl` command.
 
 ```bash
 asl scan jobs/                              # the bench canaries
